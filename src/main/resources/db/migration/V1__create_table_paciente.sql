@@ -1,0 +1,7 @@
+-- Flyway migration: cria a tabela PACIENTE no schema atual (assume usuário/schema CONSUMER)
+CREATE TABLE PACIENTE (
+  CODIGO NUMBER(19) PRIMARY KEY,
+  NOME VARCHAR2(200) NOT NULL,
+  CPF VARCHAR2(11) NOT NULL,
+  DATA_NASCIMENTO DATE
+);

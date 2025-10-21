@@ -1,0 +1,48 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.4'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.example.consumer'
+version = '0.0.1-SNAPSHOT'
+description = 'Kafka Consumer Application'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.kafka:spring-kafka'
+    implementation 'org.flywaydb:flyway-core:11.11.0'
+    implementation 'com.oracle.database.jdbc:ojdbc11:23.3.0.23.09'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.5.0'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.kafka:spring-kafka-test'
+    testImplementation 'org.mockito:mockito-core:5.11.0'
+    testImplementation 'com.h2database:h2'
+}
+
+configurations.all {
+    resolutionStrategy {
+        force 'org.flywaydb:flyway-core:11.11.0'
+    }
+}
+
+bootJar {
+    archiveBaseName.set("consumer-app")
+    archiveVersion.set("")
+}
+
+tasks.withType(Test) {
+    useJUnitPlatform()
+}
